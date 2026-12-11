@@ -4,7 +4,7 @@
 
 # Barely Building Wand
 
-A modern multi-loader remake of the classic Builders Wand for **Minecraft 1.21.1 – 26.3** (`Fabric`, `Forge`, `NeoForge`).
+A modern multi-loader remake of the classic Builders Wand for **Minecraft 1.21.1 – 26.4** (`Fabric`, `Forge`, `NeoForge`).
 
 - **Wiki & Documentation**: [https://itmecasey.com/wiki/barelybuildingwand/](https://itmecasey.com/wiki/barelybuildingwand/)
 - **Source & Issues**: [https://github.com/ItMeCasey/BarelyBuildingWand](https://github.com/ItMeCasey/BarelyBuildingWand)

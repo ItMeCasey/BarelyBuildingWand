@@ -1,0 +1,195 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg0: #0f0e1a; --bg1: #1a1830; --edge: #2e2a46;
+    --cy: #2ec4d6; --cy-hi: #b4f6ff; --cy-lo: #1b7f95;
+    --blue: #4a9bff; --text: #f4f2ff; --muted: #a9a4c8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg0); overflow: hidden; }
+  body { font-family: "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); }
+  .stage { position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 18% 40%, rgba(46,196,214,.16), transparent 55%),
+      radial-gradient(ellipse at 85% 70%, rgba(74,155,255,.12), transparent 50%),
+      linear-gradient(160deg, var(--bg1), var(--bg0)); }
+  .stage::before { content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  .stage > * { position: relative; }
+  canvas { image-rendering: pixelated; display: block; }
+  .icon { image-rendering: pixelated; display: block; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+  .tag { font-size: 28px; color: var(--muted); letter-spacing: .5px; }
+  .tag b { color: var(--text); font-weight: 600; }
+  .meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill { font-size: 20px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--edge);
+    background: rgba(255,255,255,.04); color: var(--muted); }
+  .pill.on { color: var(--bg0); background: var(--cy); border-color: var(--cy); font-weight: 600; }
+  .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 38px; }
+  .card { padding: 28px 32px; border-radius: 10px; background: rgba(16,14,28,.88); border: 2px solid var(--edge); }
+  .card h3 { font-size: 28px; margin-bottom: 10px; }
+  .card p { font-size: 22px; line-height: 1.45; color: var(--muted); }
+  .strip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px;
+    background: rgba(16,14,28,.92); border: 2px solid #3a3360; box-shadow: inset 0 0 0 2px rgba(0,0,0,.55), 0 18px 40px rgba(0,0,0,.45); }
+  .t-slot { width: 38px; height: 38px; border-radius: 4px; background: #24203a; display: grid; place-items: center;
+    box-shadow: inset 2px 2px 0 #0c0b16, inset -2px -2px 0 #4a4670; }
+  .t-slot img { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const FONT = {
+  A:[".###.","#...#","#...#","#####","#...#","#...#","#...#"],
+  B:["####.","#...#","#...#","####.","#...#","#...#","####."],
+  C:[".###.","#...#","#....","#....","#....","#...#",".###."],
+  D:["####.","#...#","#...#","#...#","#...#","#...#","####."],
+  E:["#####","#....","#....","####.","#....","#....","#####"],
+  F:["#####","#....","#....","####.","#....","#....","#...."],
+  G:[".###.","#...#","#....","#.###","#...#","#...#",".###."],
+  H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],
+  I:["###",".#.",".#.",".#.",".#.",".#.","###"],
+  K:["#...#","#..#.","#.#..","##...","#.#..","#..#.","#...#"],
+  L:["#....","#....","#....","#....","#....","#....","#####"],
+  M:["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],
+  N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],
+  O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],
+  P:["####.","#...#","#...#","####.","#....","#....","#...."],
+  Q:[".###.","#...#","#...#","#...#","#.#.#","#..#.",".##.#"],
+  R:["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],
+  S:[".####","#....","#....",".###.","....#","....#","####."],
+  T:["#####","..#..","..#..","..#..","..#..","..#..","..#.."],
+  U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],
+  V:["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."],
+  W:["#...#","#...#","#.#.#","#.#.#","##.##","#...#","#...#"],
+  Y:["#...#","#...#",".#.#.","..#..","..#..","..#..","..#.."],
+  "4":["#...#","#...#","#...#","#####","....#","....#","....#"],
+  "+":[".....","..#..","..#..","#####","..#..","..#..","....."],
+  "-":[".....",".....",".....","#####",".....",".....","....."],
+  "&":[".##..","#..#.","#.#..",".#...","#.#.#","#..#.",".##.#"],
+  " ":["...","...","...","...","...","...","..."],
+};
+
+function drawPixelTitle(canvas, text, scale, gradTop, gradBot) {
+  text = text.toUpperCase();
+  let width = 0;
+  for (const ch of text) width += ((FONT[ch] || FONT[" "])[0].length + 1) * scale;
+  width = Math.max(1, width - scale);
+  const height = 7 * scale;
+  canvas.width = width + scale;
+  canvas.height = height + scale;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, height);
+  grad.addColorStop(0, gradTop);
+  grad.addColorStop(1, gradBot);
+  let x = 0;
+  for (const ch of text) {
+    const rows = FONT[ch] || FONT[" "];
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < rows[r].length; c++) {
+        if (rows[r][c] === "#") {
+          ctx.fillStyle = "#08070f";
+          ctx.fillRect(x + c * scale + scale, r * scale + scale, scale, scale);
+          ctx.fillStyle = grad;
+          ctx.fillRect(x + c * scale, r * scale, scale, scale);
+        }
+      }
+    }
+    x += (rows[0].length + 1) * scale;
+  }
+}
+
+const iconSrc = "../icon/icon_128.png";
+const texBase = "../../shared/common/src/main/resources/assets/barelybuildingwand/textures/item";
+const root = document.getElementById("root");
+const mode = (location.hash || "#banner").slice(1);
+
+function slotHtml(name) {
+  return `<div class="t-slot"><img src="${texBase}/${name}.png" width="28" height="28"></div>`;
+}
+
+if (mode === "banner") {
+  root.innerHTML = `
+    <div class="stage" style="width:800px;height:150px;display:flex;align-items:center;padding:0 26px;gap:20px;">
+      <img class="icon" src="${iconSrc}" width="98" height="98">
+      <div style="flex:1;min-width:0;">
+        <canvas id="t"></canvas>
+        <div class="tag" style="font-size:15px;margin-top:6px;">4 progressive Building Wands + Block Swapper Wand with <b>Wireframe Preview &amp; Undo</b>.</div>
+        <div class="meta" style="margin-top:9px;gap:7px;">
+          <span class="pill on" style="font-size:12px;padding:4px 10px;">Fabric • Forge • NeoForge</span>
+          <span class="pill" style="font-size:12px;padding:4px 10px;">MC 1.21.1 – 26.4</span>
+          <span class="pill" style="font-size:12px;padding:4px 10px;">5 Wands</span>
+        </div>
+      </div>
+      <div class="strip">
+        ${slotHtml("stone_building_wand")}
+        ${slotHtml("iron_building_wand")}
+        ${slotHtml("diamond_building_wand")}
+        ${slotHtml("netherite_building_wand")}
+        ${slotHtml("block_swapper_wand")}
+      </div>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), "Barely Building Wand", 4, "#b4f6ff", "#1b7f95");
+} else if (mode === "social") {
+  root.innerHTML = `
+    <div class="stage" style="width:1280px;height:640px;display:flex;flex-direction:column;justify-content:center;padding:0 88px;">
+      <div style="display:flex;align-items:center;gap:42px;">
+        <img class="icon" src="${iconSrc}" width="180" height="180">
+        <div>
+          <canvas id="t"></canvas>
+          <div class="tag" style="margin-top:16px;">Classic Builders Wand remake with 4 tiers, Block Swapper, lock modes &amp; 10-step undo.</div>
+          <div class="meta" style="margin-top:22px;">
+            <span class="pill on">Fabric • Forge • NeoForge</span>
+            <span class="pill">1.21.1 – 26.4</span>
+            <span class="pill">Shulker &amp; Bundle Pull</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), "Barely Building Wand", 7, "#b4f6ff", "#1b7f95");
+} else if (mode === "features") {
+  root.innerHTML = `
+    <div class="stage" style="width:1920px;height:1080px;padding:86px 110px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:34px;">
+        <img class="icon" src="${iconSrc}" width="128" height="128">
+        <div>
+          <canvas id="t"></canvas>
+          <div class="tag" style="margin-top:10px;">Build faster, swap cleanly, and undo safely across every loader.</div>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card"><h3 style="color:#b4f6ff;">4 Progressive Tiers</h3><p>Stone (9), Iron (27), Diamond (81), and fire-resistant Netherite (256) with matching tool durabilities.</p></div>
+        <div class="card"><h3 style="color:#f5b942;">Block Swapper Wand</h3><p>Shift+Right-Click to bind any block, then Right-Click to swap 1x1, 3x3, 5x5, or 7x7 areas safely.</p></div>
+        <div class="card"><h3 style="color:#3ce6d0;">Lock Modes &amp; Preview</h3><p>Cycle No Lock, North-South, East-West, Horizontal, and Vertical with V or Shift+Scroll with live wireframes.</p></div>
+        <div class="card"><h3 style="color:#a9a4c8;">Inventory &amp; Undo</h3><p>Pulls blocks from off-hand, main inventory, Shulker Boxes, and Bundles with 10-step Undo (U).</p></div>
+      </div>
+      <div class="meta">
+        <span class="pill on">Fabric • Forge • NeoForge</span>
+        <span class="pill">Minecraft 1.21.1 – 26.4</span>
+        <span class="pill">MIT Licensed</span>
+      </div>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), "Barely Building Wand", 7, "#b4f6ff", "#1b7f95");
+} else if (mode.startsWith("h_")) {
+  const titles = {
+    h_wands: "Wand Tiers",
+    h_swapper: "Block Swapper",
+    h_controls: "Controls & Undo",
+    h_loaders: "Loaders & Versions",
+  };
+  const label = titles[mode] || "Overview";
+  root.innerHTML = `
+    <div class="stage" style="width:800px;height:46px;display:flex;align-items:center;padding:0 16px;gap:12px;">
+      <img class="icon" src="${iconSrc}" width="30" height="30">
+      <canvas id="t"></canvas>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), label, 3, "#b4f6ff", "#1b7f95");
+}
+</script>
+</body>
+</html>

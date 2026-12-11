@@ -43,8 +43,8 @@ val modVersionStr = property("mod_version") as String
 
 tasks.register<Jar>("buildCombinedFabricJar") {
     group = "build"
-    description = "Builds a single combined Fabric JAR for Minecraft 1.21.1, 26.1.2, 26.2, and 26.3."
-    archiveBaseName.set("BarelyBuildingWand-fabric-1.21.1-26.3")
+    description = "Builds a single combined Fabric JAR for Minecraft 1.21.1, 26.1.2, 26.2, 26.3, and 26.4."
+    archiveBaseName.set("BarelyBuildingWand-fabric-1.21.1-26.4")
     archiveVersion.set(modVersionStr)
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
@@ -54,7 +54,8 @@ tasks.register<Jar>("buildCombinedFabricJar") {
         ":versions:fabric-1_21_1:remapJar",
         ":versions:fabric-26_1_2:jar",
         ":versions:fabric-26_2:jar",
-        ":versions:fabric-26_3:jar"
+        ":versions:fabric-26_3:jar",
+        ":versions:fabric-26_4:jar"
     )
 
     from(zipTree(project(":core").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
@@ -62,12 +63,13 @@ tasks.register<Jar>("buildCombinedFabricJar") {
     from(zipTree(project(":versions:fabric-26_1_2").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
     from(zipTree(project(":versions:fabric-26_2").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
     from(zipTree(project(":versions:fabric-26_3").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
+    from(zipTree(project(":versions:fabric-26_4").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
 }
 
 tasks.register<Jar>("buildCombinedNeoForgeJar") {
     group = "build"
-    description = "Builds a single combined NeoForge JAR for Minecraft 1.21.1, 26.1.2, 26.2, and 26.3."
-    archiveBaseName.set("BarelyBuildingWand-neoforge-1.21.1-26.3")
+    description = "Builds a single combined NeoForge JAR for Minecraft 1.21.1, 26.1.2, 26.2, 26.3, and 26.4."
+    archiveBaseName.set("BarelyBuildingWand-neoforge-1.21.1-26.4")
     archiveVersion.set(modVersionStr)
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
@@ -77,7 +79,8 @@ tasks.register<Jar>("buildCombinedNeoForgeJar") {
         ":versions:neoforge-1_21_1:jar",
         ":versions:neoforge-26_1_2:jar",
         ":versions:neoforge-26_2:jar",
-        ":versions:neoforge-26_3:jar"
+        ":versions:neoforge-26_3:jar",
+        ":versions:neoforge-26_4:jar"
     )
 
     from(zipTree(project(":core").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
@@ -85,12 +88,13 @@ tasks.register<Jar>("buildCombinedNeoForgeJar") {
     from(zipTree(project(":versions:neoforge-26_1_2").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
     from(zipTree(project(":versions:neoforge-26_2").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
     from(zipTree(project(":versions:neoforge-26_3").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
+    from(zipTree(project(":versions:neoforge-26_4").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
 }
 
 tasks.register<Jar>("buildCombinedForgeJar") {
     group = "build"
-    description = "Builds a single combined Forge JAR for Minecraft 1.21.1, 26.1.2, 26.2, and 26.3."
-    archiveBaseName.set("BarelyBuildingWand-forge-1.21.1-26.3")
+    description = "Builds a single combined Forge JAR for Minecraft 1.21.1, 26.1.2, 26.2, 26.3, and 26.4."
+    archiveBaseName.set("BarelyBuildingWand-forge-1.21.1-26.4")
     archiveVersion.set(modVersionStr)
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
@@ -100,7 +104,8 @@ tasks.register<Jar>("buildCombinedForgeJar") {
         ":versions:forge-1_21_1:jar",
         ":versions:forge-26_1_2:jar",
         ":versions:forge-26_2:jar",
-        ":versions:forge-26_3:jar"
+        ":versions:forge-26_3:jar",
+        ":versions:forge-26_4:jar"
     )
 
     from(zipTree(project(":core").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
@@ -108,6 +113,7 @@ tasks.register<Jar>("buildCombinedForgeJar") {
     from(zipTree(project(":versions:forge-26_1_2").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
     from(zipTree(project(":versions:forge-26_2").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
     from(zipTree(project(":versions:forge-26_3").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
+    from(zipTree(project(":versions:forge-26_4").tasks.named<Jar>("jar").flatMap { it.archiveFile }))
 }
 
 tasks.register("buildCombinedJars") {
