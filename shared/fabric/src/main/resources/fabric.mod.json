@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "barelybuildingwand",
+  "version": "${version}",
+  "name": "Barely Building Wand",
+  "description": "A remake of the classic Builders Wand with 4 progressive tiers (Stone, Iron, Diamond, Netherite), a Block Swapper Wand, lock modes, wireframe previews, shulker/bundle pulling, and undo.",
+  "authors": ["ItMeCasey"],
+  "contact": {
+    "homepage": "https://itmecasey.com/wiki/barelybuildingwand/",
+    "sources": "https://github.com/ItMeCasey/BarelyBuildingWand",
+    "issues": "https://github.com/ItMeCasey/BarelyBuildingWand/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/barelybuildingwand/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.barelybuildingwand.fabric.WandFabric"],
+    "client": ["com.itmecasey.barelybuildingwand.fabric.WandFabricClient"]
+  },
+  "mixins": [
+    "barelybuildingwand.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}

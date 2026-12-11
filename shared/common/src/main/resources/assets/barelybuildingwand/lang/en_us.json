@@ -1,0 +1,29 @@
+{
+  "itemGroup.barelybuildingwand": "Barely Building Wand",
+
+  "item.barelybuildingwand.stone_building_wand": "Stone Building Wand",
+  "item.barelybuildingwand.iron_building_wand": "Iron Building Wand",
+  "item.barelybuildingwand.diamond_building_wand": "Diamond Building Wand",
+  "item.barelybuildingwand.netherite_building_wand": "Netherite Building Wand",
+  "item.barelybuildingwand.block_swapper_wand": "Block Swapper Wand",
+
+  "key.categories.barelybuildingwand": "Barely Building Wand",
+  "key.barelybuildingwand.cycle_mode": "Cycle Wand Mode / Area",
+  "key.barelybuildingwand.undo": "Undo Last Wand Action",
+
+  "tooltip.barelybuildingwand.max_blocks": "Max Placement: %s blocks",
+  "tooltip.barelybuildingwand.lock_mode": "Mode: %s",
+  "tooltip.barelybuildingwand.swapper_area": "Swap Area: %s",
+  "tooltip.barelybuildingwand.bound_none": "Target: Unbound (Shift+Right-Click block)",
+  "tooltip.barelybuildingwand.bound_block": "Target: %s",
+
+  "message.barelybuildingwand.no_blocks": "Out of %s in inventory!",
+  "message.barelybuildingwand.mode_changed": "Wand Mode: %s",
+  "message.barelybuildingwand.area_changed": "Swap Area: %s",
+  "message.barelybuildingwand.bound_block": "Swapper bound to: %s",
+  "message.barelybuildingwand.not_bound": "Shift+Right-Click a block to bind replacement!",
+  "message.barelybuildingwand.cannot_bind": "Cannot bind to this block!",
+  "message.barelybuildingwand.undo_empty": "Nothing to undo!",
+  "message.barelybuildingwand.undo_success": "Undid %s block(s)",
+  "message.barelybuildingwand.undo_nothing": "No matching blocks left to undo"
+}

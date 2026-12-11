@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "barelybuildingwand:diamond_building_wand",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "barelybuildingwand:netherite_building_wand"
+  }
+}

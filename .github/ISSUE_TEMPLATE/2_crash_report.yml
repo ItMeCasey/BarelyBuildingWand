@@ -1,0 +1,17 @@
+name: Crash Report
+description: Report a game crash involving Barely Building Wand
+title: "[Crash]: "
+labels: ["bug", "crash"]
+body:
+  - type: input
+    id: log_url
+    attributes:
+      label: Crash Log Link (mclo.gs / Pastebin / Gist)
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What were you doing when it crashed?
+    validations:
+      required: true

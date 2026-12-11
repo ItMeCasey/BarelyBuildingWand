@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a bug in Barely Building Wand
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: mc_version
+    attributes:
+      label: Minecraft Version
+      options:
+        - "26.3"
+        - "26.2"
+        - "26.1.2"
+        - "1.21.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod Loader
+      options:
+        - Fabric
+        - NeoForge
+        - Forge
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Steps to Reproduce
+    validations:
+      required: true

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  D",
+    " SE",
+    "S  "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "E": "minecraft:ender_pearl",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "barelybuildingwand:block_swapper_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="barelybuildingwand"
+version="${version}"
+displayName="Barely Building Wand"
+displayURL="https://itmecasey.com/wiki/barelybuildingwand/"
+authors="ItMeCasey"
+description='''
+A remake of the classic Builders Wand with 4 progressive tiers (Stone, Iron, Diamond, Netherite), a Block Swapper Wand, lock modes, wireframe previews, shulker/bundle pulling, and undo.
+'''
