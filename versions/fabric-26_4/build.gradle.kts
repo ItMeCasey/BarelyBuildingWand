@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.15.5"
+    id("net.fabricmc.fabric-loom") version "1.20.1"
 }
 
 sourceSets {
@@ -8,8 +8,8 @@ sourceSets {
             rootProject.file("core/src/main/java"),
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/fabric/src/main/java"),
-            rootProject.file("shared/fabric_26_x/src/main/java"),
-            rootProject.file("shared/v26_3/src/main/java")
+            rootProject.file("shared/fabric_26_4/src/main/java"),
+            rootProject.file("shared/v26_4/src/main/java")
         )
         resources.srcDirs(
             rootProject.file("shared/common/src/main/resources"),

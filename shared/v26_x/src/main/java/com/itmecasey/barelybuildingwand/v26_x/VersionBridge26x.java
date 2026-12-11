@@ -148,6 +148,13 @@ public final class VersionBridge26x implements VersionBridge {
     }
 
     @Override
+    public void playBlockPlaceSound(ServerLevel level, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        net.minecraft.world.level.block.SoundType soundType = state.getSoundType();
+        level.playSound(null, pos, soundType.getPlaceSound(), net.minecraft.sounds.SoundSource.BLOCKS,
+            (soundType.getVolume() + 1.0f) / 2.0f, soundType.getPitch() * 0.8f);
+    }
+
+    @Override
     public int countItemsInContainer(ItemStack containerStack, Item targetItem) {
         int total = 0;
         ItemContainerContents container = containerStack.get(DataComponents.CONTAINER);

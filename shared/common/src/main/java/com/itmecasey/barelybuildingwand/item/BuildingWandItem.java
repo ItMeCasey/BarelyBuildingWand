@@ -16,7 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -26,7 +25,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -164,10 +162,7 @@ public class BuildingWandItem extends Item {
                 bridge.hurtAndBreak(wandStack, placedCount, serverLevel, serverPlayer);
             }
             WandUndoManager.history().push(serverPlayer.getUUID(), new UndoHistory.UndoAction(undoEntries, false));
-
-            SoundType soundType = placeState.getSoundType();
-            serverLevel.playSound(null, clickedPos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-                (soundType.getVolume() + 1.0f) / 2.0f, soundType.getPitch() * 0.8f);
+            bridge.playBlockPlaceSound(serverLevel, clickedPos, placeState);
         }
 
         return InteractionResult.SUCCESS;

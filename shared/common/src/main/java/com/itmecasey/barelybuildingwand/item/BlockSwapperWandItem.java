@@ -26,7 +26,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
@@ -192,10 +191,7 @@ public class BlockSwapperWandItem extends Item {
                 bridge.hurtAndBreak(wandStack, swapped, serverLevel, serverPlayer);
             }
             WandUndoManager.history().push(serverPlayer.getUUID(), new UndoHistory.UndoAction(undoEntries, true));
-
-            SoundType soundType = replacementState.getSoundType();
-            serverLevel.playSound(null, clickedPos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-                (soundType.getVolume() + 1.0f) / 2.0f, soundType.getPitch() * 0.9f);
+            bridge.playBlockPlaceSound(serverLevel, clickedPos, replacementState);
         }
 
         return InteractionResult.SUCCESS;

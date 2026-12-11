@@ -3,6 +3,7 @@ package com.itmecasey.barelybuildingwand.platform;
 import net.minecraft.client.Camera;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -61,6 +63,8 @@ public interface VersionBridge {
     void setCustomTagInt(ItemStack stack, String key, int value);
 
     void hurtAndBreak(ItemStack stack, int amount, ServerLevel level, ServerPlayer player);
+
+    void playBlockPlaceSound(ServerLevel level, BlockPos pos, BlockState state);
 
     /**
      * Counts how many items matching {@code targetItem} are inside a shulker box or bundle stack.

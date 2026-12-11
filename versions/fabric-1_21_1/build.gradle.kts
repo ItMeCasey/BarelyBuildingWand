@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom-remap") version "1.15.5"
+    id("net.fabricmc.fabric-loom-remap") version "1.20.1"
 }
 
 sourceSets {

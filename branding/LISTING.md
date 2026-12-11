@@ -1,6 +1,6 @@
 # CurseForge Project Listing Kit — Barely Building Wand
 
-- **Project ID**: `<PENDING — fill in after creating CurseForge project>`
+- **Project ID**: `1867950`
 - **Name**: Barely Building Wand
 - **Slug**: `barely-building-wand`
 - **Logo**: `branding/icon/icon_512.png`

@@ -25,8 +25,8 @@ sourceSets {
             rootProject.file("core/src/main/java"),
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/neoforge/src/main/java"),
-            rootProject.file("shared/neoforge_26_x/src/main/java"),
-            rootProject.file("shared/v26_3/src/main/java")
+            rootProject.file("shared/neoforge_26_4/src/main/java"),
+            rootProject.file("shared/v26_4/src/main/java")
         )
         resources.srcDirs(
             rootProject.file("shared/common/src/main/resources"),
