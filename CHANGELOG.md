@@ -2,7 +2,8 @@
 
 ## 2026.12.2
 
-- Fixed: the combined Fabric jar did not work on Minecraft 26.x. It now holds a separate build for each Minecraft version and Fabric picks the right one.
+- Fixed: the combined jars did not work on most Minecraft versions. There is now one jar for each mod loader and Minecraft version.
+- Fixed: on Forge, the mod's textures, models and other files were not loaded.
 
 ## 2026.12.1
 - Initial release of **Barely Building Wand** for Minecraft `1.21.1`, `26.1.2`, `26.2`, `26.3`, and `26.4` (`Fabric`, `Forge`, `NeoForge`).
