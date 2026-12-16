@@ -1,0 +1,17 @@
+{
+  "id": "barelybuildingwand",
+  "name": "Barely Building Wand",
+  "curseforge": {
+    "project_id": 1867950
+  },
+  "single": {
+    "java": [
+      21,
+      25
+    ],
+    "tasks": [
+      ":core:test",
+      "buildReleaseJars"
+    ]
+  }
+}
