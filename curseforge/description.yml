@@ -1,0 +1,46 @@
+folder: BarelyBuildingWand
+name: Barely Building Wand
+discord: https://discord.gg/68vNH93Yu2
+wiki: https://itmecasey.com/wiki/barelybuildingwand/
+summary: Place and swap whole areas of blocks. A remake of the classic Builders Wand.
+intro: See exactly what will change before you click, and undo it if you got it wrong.
+sections:
+- header: wands
+  title: Wand tiers
+  text: '| Wand | Blocks | Durability |
+
+    | --- | --- | --- |
+
+    | **Stone** | 9 | 131 |
+
+    | **Iron** | 27 | 250 |
+
+    | **Diamond** | 81 | 1561 |
+
+    | **Netherite** | 256 | 2031 |
+
+
+    Wands repair on an anvil and take Unbreaking and Mending.'
+- header: swapper
+  title: Block Swapper
+  text: '- **Bind:** Shift + right-click the block you want.
+
+    - **Swap:** right-click to replace blocks in a 1x1, 3x3, 5x5 or 7x7 area.
+
+    - **Safe:** chests, furnaces, spawners and unbreakable blocks are skipped, and drops go to your inventory.'
+- header: controls
+  title: Controls and undo
+  text: '- **V** or Shift + scroll changes the direction lock or the swap area.
+
+    - **U** undoes up to 10 placements or swaps.
+
+    - A wireframe preview shows the target blocks, with a small HUD for your mode.
+
+    - Pulls blocks from your off-hand, inventory, shulker boxes and bundles.
+
+    - Ranges, durability, undo depth and the HUD are in `config/barelybuildingwand.json`.'
+series: Barely
+related:
+- BarelyTinkered
+- BarelyCrafting
+- BarelySorts
