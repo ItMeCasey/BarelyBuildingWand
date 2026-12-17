@@ -1,4 +1,6 @@
 <p align="center">
+
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/68vNH93Yu2) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/barelybuildingwand/)
   <img src="branding/banners/banner.png" alt="Barely Building Wand" width="100%" />
 </p>
 
