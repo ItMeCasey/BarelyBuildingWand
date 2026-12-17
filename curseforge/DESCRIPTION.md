@@ -1,5 +1,7 @@
 ![Barely Building Wand](https://raw.githubusercontent.com/ItMeCasey/BarelyBuildingWand/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/68vNH93Yu2) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/barelybuildingwand/)
+
 A modern multi-loader remake of the classic **Builders Wand** for **Minecraft 1.21.1 – 26.4** (`Fabric`, `Forge`, `NeoForge`).
 
 - **Wiki & Documentation**: [https://itmecasey.com/wiki/barelybuildingwand/](https://itmecasey.com/wiki/barelybuildingwand/)
