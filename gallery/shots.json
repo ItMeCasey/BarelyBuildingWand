@@ -293,5 +293,6 @@
       ]
     }
   ],
-  "preset": "homestead"
+  "preset": "homestead",
+  "hud_accent": true
 }
