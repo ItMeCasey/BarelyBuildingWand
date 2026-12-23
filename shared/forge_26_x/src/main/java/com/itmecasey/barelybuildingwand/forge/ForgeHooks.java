@@ -35,15 +35,19 @@ public final class ForgeHooks {
         var modBusGroup = context.getModBusGroup();
         items.register(modBusGroup);
         tabs.register(modBusGroup);
-        BuildCreativeModeTabContentsEvent.BUS.addListener(ForgeHooks::onBuildCreativeTab);
+        BuildCreativeModeTabContentsEvent.BUS.addListener(CreativeTab::build);
     }
 
-    private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            for (WandTier tier : WandTier.values()) {
-                event.accept(WandRegistry.getBuildingWand(tier));
+    // Kept off ForgeHooks: it is an event subscriber class, and Forge's strict checks reject any method there
+    // that takes an event without @SubscribeEvent.
+    private static final class CreativeTab {
+        static void build(BuildCreativeModeTabContentsEvent event) {
+            if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+                for (WandTier tier : WandTier.values()) {
+                    event.accept(WandRegistry.getBuildingWand(tier));
+                }
+                event.accept(WandRegistry.getSwapperWand());
             }
-            event.accept(WandRegistry.getSwapperWand());
         }
     }
 

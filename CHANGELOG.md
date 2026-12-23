@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.4
+
+- Fixed: on Forge 26.1.2, 26.2, 26.3 and 26.4, Forge's strict event checks rejected the creative tab handler and a dedicated server did not start.
+
 ## 2026.12.3
 
 - Fixed: on Forge 26.1.2, 26.2, 26.3 and 26.4, a dedicated server crashed while loading the mod.
