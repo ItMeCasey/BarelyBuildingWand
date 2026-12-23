@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: Forge strict-check startup failure is fixed in source for Forge 2026.12.4, not yet released.
+Summary: Forge strict-check startup failure is fixed in source for Forge 2026.12.4, released.
 Spend: none
 
 ## Releases
@@ -19,4 +19,4 @@ Spend: none
 
 ## Forge 2026.12.4 server startup
 - [x] Forge strict-check startup failure fixed (developer-only strict event checks); the Forge development server starts on every changed build (w:3)
-- [ ] Release Forge 2026.12.4, waiting for Casey's OK (w:2)
+- [x] Release Forge 2026.12.4 (CurseForge Release, GitHub Latest) (w:2)
