@@ -5,6 +5,7 @@ import com.itmecasey.barelybuildingwand.client.PreviewBoxTracker;
 import com.itmecasey.barelybuildingwand.client.WandHudOverlay;
 import com.itmecasey.barelybuildingwand.client.WandKeybinds;
 import com.itmecasey.barelybuildingwand.version.VersionBootstrap;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraftforge.api.distmarker.Dist;
@@ -58,10 +59,16 @@ public final class ForgeClientHooks {
             return WandKeybinds.onMouseScroll(event.getDeltaY());
         }
 
+        // One of these two fires every frame. Setting a custom renderer here would replace the game's own block outline.
         @SubscribeEvent
         public static boolean onRenderHighlight(RenderHighlightEvent.Block event) {
-            event.setCustomRenderer((collector, stack, state) ->
-                VersionBootstrap.renderPreview(stack, event.getCamera()));
+            VersionBootstrap.renderPreview(new PoseStack(), event.getCamera());
+            return false;
+        }
+
+        @SubscribeEvent
+        public static boolean onRenderHighlight(RenderHighlightEvent.Entity event) {
+            VersionBootstrap.renderPreview(new PoseStack(), event.getCamera());
             return false;
         }
 
