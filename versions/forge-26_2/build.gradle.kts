@@ -9,6 +9,7 @@ sourceSets {
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/forge/src/main/java"),
             rootProject.file("shared/forge_26_2/src/main/java"),
+            rootProject.file("shared/forge_sound_type/src/main/java"),
             rootProject.file("shared/v26_2/src/main/java")
         )
         resources.srcDirs(

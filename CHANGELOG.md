@@ -5,7 +5,7 @@
 - Fixed: on Forge 26.1.2, 26.2, 26.3 and 26.4, the mod removed Minecraft's own outline around the block you look at.
 - Fixed: on Fabric, the mod logged a mixin configuration error at startup.
 - Fixed: on Forge 1.21.1, the preview was drawn in the wrong place when you looked around.
-- Fixed: on NeoForge, a block whose sound depends on where it stands was placed with the wrong sound.
+- Fixed: on Forge and NeoForge, a block whose sound depends on where it stands was placed with the wrong sound.
 - Replaced calls that Forge and NeoForge have deprecated.
 
 ## 2026.12.4

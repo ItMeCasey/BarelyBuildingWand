@@ -165,6 +165,7 @@ public class BlockSwapperWandItem extends Item {
         List<ItemStack> drops = new ArrayList<>();
         int swapped = 0;
 
+        BlockPos soundPos = clickedPos;
         for (GridPos gp : planned) {
             if (swapped >= cap) {
                 break;
@@ -181,6 +182,7 @@ public class BlockSwapperWandItem extends Item {
                 drops.addAll(blockDrops);
                 undoEntries.add(new UndoHistory.UndoEntry(dimId, bp.getX(), bp.getY(), bp.getZ(), oldId, placedId));
                 swapped++;
+                soundPos = bp;
             }
         }
 
@@ -191,7 +193,7 @@ public class BlockSwapperWandItem extends Item {
                 bridge.hurtAndBreak(wandStack, swapped, serverLevel, serverPlayer);
             }
             WandUndoManager.history().push(serverPlayer.getUUID(), new UndoHistory.UndoAction(undoEntries, true));
-            bridge.playBlockPlaceSound(serverLevel, clickedPos, replacementState);
+            bridge.playBlockPlaceSound(serverLevel, soundPos, replacementState);
         }
 
         return InteractionResult.SUCCESS;

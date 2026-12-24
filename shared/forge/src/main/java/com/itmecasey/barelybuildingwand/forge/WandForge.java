@@ -6,11 +6,14 @@ import com.itmecasey.barelybuildingwand.core.WandTier;
 import com.itmecasey.barelybuildingwand.platform.PlatformBridge;
 import com.itmecasey.barelybuildingwand.registry.WandRegistry;
 import com.itmecasey.barelybuildingwand.version.VersionBootstrap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -58,5 +61,11 @@ public final class WandForge implements PlatformBridge {
     @Override
     public void sendToServer(CustomPacketPayload payload) {
         ForgeHooks.sendToServer(payload);
+    }
+
+    @Override
+    public boolean playBlockPlaceSound(ServerLevel level, BlockPos pos, BlockState state) {
+        ForgeSounds.playPlace(level, pos, state);
+        return true;
     }
 }

@@ -146,6 +146,7 @@ public class BuildingWandItem extends Item {
         List<UndoHistory.UndoEntry> undoEntries = new ArrayList<>(planned.size());
 
         int placedCount = 0;
+        BlockPos soundPos = clickedPos;
         for (GridPos gp : planned) {
             BlockPos bp = new BlockPos(gp.x(), gp.y(), gp.z());
             BlockState oldState = serverLevel.getBlockState(bp);
@@ -153,6 +154,7 @@ public class BuildingWandItem extends Item {
             if (serverLevel.setBlock(bp, placeState, Block.UPDATE_ALL)) {
                 undoEntries.add(new UndoHistory.UndoEntry(dimId, bp.getX(), bp.getY(), bp.getZ(), oldId, placedId));
                 placedCount++;
+                soundPos = bp;
             }
         }
 
@@ -162,7 +164,7 @@ public class BuildingWandItem extends Item {
                 bridge.hurtAndBreak(wandStack, placedCount, serverLevel, serverPlayer);
             }
             WandUndoManager.history().push(serverPlayer.getUUID(), new UndoHistory.UndoAction(undoEntries, false));
-            bridge.playBlockPlaceSound(serverLevel, clickedPos, placeState);
+            bridge.playBlockPlaceSound(serverLevel, soundPos, placeState);
         }
 
         return InteractionResult.SUCCESS;
