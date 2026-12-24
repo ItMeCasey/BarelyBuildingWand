@@ -54,29 +54,22 @@ public final class ForgeHooks {
     public static void registerCommon() {
         channel = ChannelBuilder.named(Identifier.fromNamespaceAndPath(WandConstants.MOD_ID, "main"))
             .networkProtocolVersion(1)
-            .simpleChannel();
-
-        channel.messageBuilder(WandPayloads.CycleModePayload.class, 0)
-            .encoder((p, buf) -> WandPayloads.CycleModePayload.CODEC.encode(buf, p))
-            .decoder(WandPayloads.CycleModePayload.CODEC::decode)
-            .consumerMainThread((p, ctx) -> {
+            .simpleChannel()
+            .play()
+            .serverbound()
+            .addMain(WandPayloads.CycleModePayload.class, WandPayloads.CycleModePayload.CODEC.cast(), (p, ctx) -> {
                 ServerPlayer sp = ctx.getSender();
                 if (sp != null) {
                     WandPayloads.handleCycleModeServer(sp, p);
                 }
             })
-            .add();
-
-        channel.messageBuilder(WandPayloads.UndoPayload.class, 1)
-            .encoder((p, buf) -> WandPayloads.UndoPayload.CODEC.encode(buf, p))
-            .decoder(WandPayloads.UndoPayload.CODEC::decode)
-            .consumerMainThread((p, ctx) -> {
+            .addMain(WandPayloads.UndoPayload.class, WandPayloads.UndoPayload.CODEC.cast(), (p, ctx) -> {
                 ServerPlayer sp = ctx.getSender();
                 if (sp != null) {
                     WandPayloads.handleUndoServer(sp);
                 }
             })
-            .add();
+            .build();
     }
 
     public static void registerClient(FMLJavaModLoadingContext context) {
