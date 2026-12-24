@@ -36,6 +36,7 @@ public final class WandRegistry {
         return VersionBridge.Holder.get().createSwapperWandItem(SWAPPER_WAND_ID, WandConfig.get().swapperDurability);
     }
 
+    @SuppressWarnings("deprecation") // Forge and NeoForge add builder() without arguments; this is the one every loader has
     public static CreativeModeTab createCreativeTab() {
         return CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
             .title(Component.translatable("itemGroup.barelybuildingwand"))

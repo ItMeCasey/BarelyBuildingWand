@@ -87,6 +87,7 @@ public final class VersionBridge1211 implements VersionBridge {
                 };
             }
 
+            @SuppressWarnings("deprecation") // Forge and NeoForge add one with the item stack, which asks this one
             @Override
             public int getEnchantmentValue() {
                 return 15;
@@ -111,6 +112,7 @@ public final class VersionBridge1211 implements VersionBridge {
                 return repair.is(Items.DIAMOND);
             }
 
+            @SuppressWarnings("deprecation") // Forge and NeoForge add one with the item stack, which asks this one
             @Override
             public int getEnchantmentValue() {
                 return 15;
