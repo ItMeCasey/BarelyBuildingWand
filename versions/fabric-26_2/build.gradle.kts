@@ -26,10 +26,6 @@ tasks.processResources {
     }
 }
 
-configurations.configureEach {
-    exclude(group = "org.lwjgl", module = "lwjgl-freetype")
-}
-
 dependencies {
     minecraft("com.mojang:minecraft:26.2")
     implementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
