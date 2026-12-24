@@ -3,6 +3,7 @@
 ## 2026.12.5 (fabric-1.21.1, fabric-26.1.2, fabric-26.2, fabric-26.3, fabric-26.4, forge-1.21.1, forge-26.1.2, forge-26.2, forge-26.3, forge-26.4)
 
 - Fixed: on Fabric, the mod logged a mixin configuration error at startup.
+- Fixed: on Forge 1.21.1, the preview was drawn in the wrong place when you looked around.
 - On Forge, replaced calls that Forge has deprecated.
 
 ## 2026.12.4
