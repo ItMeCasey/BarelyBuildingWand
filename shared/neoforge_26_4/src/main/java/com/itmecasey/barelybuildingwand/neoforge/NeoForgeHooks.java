@@ -70,4 +70,12 @@ public final class NeoForgeHooks {
     public static void sendToServer(CustomPacketPayload payload) {
         ClientPacketDistributor.sendToServer(payload);
     }
+
+    static void playBlockPlaceSound(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.level.block.state.BlockState state) {
+        net.minecraft.world.level.block.sounds.BlockSoundSet sounds = state.getSounds(level, pos, null);
+        sounds.placeSound().ifPresent(sound ->
+            level.playSound(null, pos, sound.value(), net.minecraft.sounds.SoundSource.BLOCKS,
+                (sounds.volume() + 1.0f) / 2.0f, sounds.pitch() * 0.8f));
+    }
 }

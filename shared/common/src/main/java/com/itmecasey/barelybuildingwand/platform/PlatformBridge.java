@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -33,9 +32,8 @@ public interface PlatformBridge {
 
     void sendToServer(CustomPacketPayload payload);
 
-    /** The sounds of a placed block; NeoForge also asks where it is. */
-    @SuppressWarnings("deprecation") // deprecated on NeoForge only, which has its own
-    default SoundType soundType(BlockState state, ServerLevel level, BlockPos pos) {
-        return state.getSoundType();
+    /** Plays the sound of a placed block where the loader has its own lookup for it; false where Minecraft's is used. */
+    default boolean playBlockPlaceSound(ServerLevel level, BlockPos pos, BlockState state) {
+        return false;
     }
 }

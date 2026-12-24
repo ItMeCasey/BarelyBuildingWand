@@ -153,8 +153,10 @@ public final class VersionBridge264 implements VersionBridge {
         stack.hurtAndBreak(amount, level, player, item -> {});
     }
 
+    @SuppressWarnings("deprecation") // deprecated on NeoForge only, which plays its own
     @Override
     public void playBlockPlaceSound(ServerLevel level, BlockPos pos, BlockState state) {
+        if (com.itmecasey.barelybuildingwand.platform.PlatformBridge.Holder.get().playBlockPlaceSound(level, pos, state)) return;
         BlockSoundSet soundSet = state.getSounds(level);
         soundSet.placeSound().ifPresent(holder ->
             level.playSound(null, pos, holder.value(), SoundSource.BLOCKS,
