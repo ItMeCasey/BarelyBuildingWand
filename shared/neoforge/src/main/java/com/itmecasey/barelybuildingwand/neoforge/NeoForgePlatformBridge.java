@@ -24,4 +24,9 @@ public final class NeoForgePlatformBridge implements PlatformBridge {
         NeoForgeHooks.playBlockPlaceSound(level, pos, state);
         return true;
     }
+
+    @Override
+    public boolean registersKeyCategories() {
+        return true;
+    }
 }

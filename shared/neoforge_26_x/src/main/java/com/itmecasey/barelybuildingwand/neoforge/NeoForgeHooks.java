@@ -31,6 +31,7 @@ public final class NeoForgeHooks {
 
     public static void registerClient(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent e) -> {
+            e.registerCategory(WandKeybinds.cycleModeKey().getCategory());
             e.register(WandKeybinds.cycleModeKey());
             e.register(WandKeybinds.undoKey());
         });

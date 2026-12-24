@@ -257,11 +257,13 @@ public final class VersionBridge26x implements VersionBridge {
 
     private static KeyMapping.Category cachedCategory;
 
+    @SuppressWarnings("deprecation") // deprecated on NeoForge only, which registers the category in its event
     @Override
     public KeyMapping createKeyMapping(String name, int keyCode) {
         if (cachedCategory == null) {
-            cachedCategory = KeyMapping.Category.register(
-                Identifier.fromNamespaceAndPath(WandConstants.MOD_ID, "main"));
+            Identifier id = Identifier.fromNamespaceAndPath(WandConstants.MOD_ID, "main");
+            cachedCategory = com.itmecasey.barelybuildingwand.platform.PlatformBridge.Holder.get().registersKeyCategories()
+                ? new KeyMapping.Category(id) : KeyMapping.Category.register(id);
         }
         return new KeyMapping(name, InputConstants.Type.KEYSYM, keyCode, cachedCategory);
     }

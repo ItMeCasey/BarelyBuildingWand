@@ -36,4 +36,9 @@ public interface PlatformBridge {
     default boolean playBlockPlaceSound(ServerLevel level, BlockPos pos, BlockState state) {
         return false;
     }
+
+    /** Whether the loader registers key categories itself, instead of Minecraft's own call. */
+    default boolean registersKeyCategories() {
+        return false;
+    }
 }
