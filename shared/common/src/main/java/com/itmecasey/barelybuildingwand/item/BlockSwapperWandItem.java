@@ -181,8 +181,9 @@ public class BlockSwapperWandItem extends Item {
             if (serverLevel.setBlock(bp, replacementState, Block.UPDATE_ALL)) {
                 drops.addAll(blockDrops);
                 undoEntries.add(new UndoHistory.UndoEntry(dimId, bp.getX(), bp.getY(), bp.getZ(), oldId, placedId));
-                swapped++;
-                soundPos = bp;
+                if (swapped++ == 0) {
+                    soundPos = bp; // the first one is near the player; the last can be out of earshot
+                }
             }
         }
 

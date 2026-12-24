@@ -153,8 +153,9 @@ public class BuildingWandItem extends Item {
             String oldId = bridge.getBlockId(oldState.getBlock());
             if (serverLevel.setBlock(bp, placeState, Block.UPDATE_ALL)) {
                 undoEntries.add(new UndoHistory.UndoEntry(dimId, bp.getX(), bp.getY(), bp.getZ(), oldId, placedId));
-                placedCount++;
-                soundPos = bp;
+                if (placedCount++ == 0) {
+                    soundPos = bp; // the first one is near the player; the last can be out of earshot
+                }
             }
         }
 
