@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.5 (fabric-1.21.1, fabric-26.1.2, fabric-26.2, fabric-26.3, fabric-26.4)
+
+- Fixed: the mod logged a mixin configuration error at startup.
+
 ## 2026.12.4
 
 - Fixed: on Forge 26.1.2, 26.2, 26.3 and 26.4, Forge's strict event checks rejected the creative tab handler and a dedicated server did not start.
