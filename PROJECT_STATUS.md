@@ -25,5 +25,5 @@ Spend: none
 - [x] Block outline on Forge 26.x, preview on Forge 1.21.1, place sound, startup log and deprecated calls fixed (w:2)
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 15 builds (w:1)
-- [ ] Client start and joining a server with the log read, on 15 builds (w:2)
+- [x] Client start and joining a server with the log read, on 15 builds (w:2)
 - [ ] Released as 2026.12.5 (w:1)
