@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-24
+Updated: 2026-12-25
 Summary: Forge strict-check startup failure is fixed in source for Forge 2026.12.4, released.
 Spend: none
 
@@ -26,4 +26,4 @@ Spend: none
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 15 builds (w:1)
 - [x] Client start and joining a server with the log read, on 15 builds (w:2)
-- [ ] Released as 2026.12.5 (w:1)
+- [x] Released as 2026.12.5 (w:1)
